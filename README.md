@@ -49,3 +49,18 @@ docker compose -f docker-compose.yml build
 ```
 
 Pour un environnement de test complet, monter `wp-content/themes/dsitd` dans un conteneur `wordpress` et activer le thème « DSITD ».
+
+## Guide de modification (tableau de bord)
+
+| Je veux modifier… | Où |
+|---|---|
+| Une page (La DSITD, Cybersécurité, Contact…) | **Pages** → la page → éditeur de blocs |
+| La page d'accueil (accès rapides, services, indicateurs…) | **Pages → Accueil** |
+| Le menu vert | **Apparence → Éditeur → Navigation → Menu principal** |
+| Téléphone, e-mail, adresse, lien Facebook | **Réglages → Général → Coordonnées de la DSITD** |
+| Actualités / Astuces / Alertes cyber / Plateformes | Menus **Articles**, **Astuces & tutos**, **Alertes cyber**, **Plateformes** |
+| Documents de la bibliothèque | **Médias → Ajouter** (PDF) |
+| Pied de page, en-tête | **Apparence → Éditeur → Compositions** (à éviter : ces retouches ne suivent pas les mises à jour du thème) |
+
+Une alerte cyber apparaît dans le bandeau « Flash DSITD » pendant le nombre de jours indiqué dans
+« Informations DSITD » (7 par défaut). Le niveau « Arnaque du mois » alimente l'encadré vert de la page Cybersécurité.

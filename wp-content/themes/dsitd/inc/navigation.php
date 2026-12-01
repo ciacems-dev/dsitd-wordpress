@@ -61,3 +61,19 @@ add_filter(
 	10,
 	2
 );
+
+// Le menu de l'en-tête affiche toujours le « Menu principal » (Apparence → Éditeur → Navigation),
+// et jamais un menu créé automatiquement par WordPress à partir de la liste des pages.
+add_filter(
+	'render_block_data',
+	function ( array $bloc ) {
+		if ( 'core/navigation' !== ( $bloc['blockName'] ?? '' ) || ! empty( $bloc['attrs']['ref'] ) || ! empty( $bloc['innerBlocks'] ) ) {
+			return $bloc;
+		}
+		$menu = get_page_by_path( 'menu-principal', OBJECT, 'wp_navigation' );
+		if ( $menu && 'publish' === $menu->post_status ) {
+			$bloc['attrs']['ref'] = $menu->ID;
+		}
+		return $bloc;
+	}
+);

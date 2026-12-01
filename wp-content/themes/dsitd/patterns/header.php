@@ -62,7 +62,7 @@ $img = esc_url( get_theme_file_uri( 'assets/images/' ) );
 <!-- /wp:group -->
 
 <!-- wp:group {"tagName":"div","className":"dsitd-menu","layout":{"type":"constrained"}} -->
-<div class="wp-block-group dsitd-menu"><!-- wp:navigation {"textColor":"blanc","overlayBackgroundColor":"vert","overlayTextColor":"blanc","overlayMenu":"mobile","align":"wide","ariaLabel":"Navigation principale","style":{"spacing":{"blockGap":"0px"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"left"}} /--></div>
+<div class="wp-block-group dsitd-menu"><!-- wp:navigation {"textColor":"blanc","overlayBackgroundColor":"vert","overlayTextColor":"blanc","overlayMenu":"mobile","align":"wide","ariaLabel":"Navigation principale","style":{"spacing":{"blockGap":"0px"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"left"}} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"tagName":"div","className":"dsitd-flash-zone","layout":{"type":"constrained"}} -->

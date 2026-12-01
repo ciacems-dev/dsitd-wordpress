@@ -145,4 +145,21 @@ fr_FR) puis `docker cp`. Comparer avec les maquettes par captures Playwright (13
       (front-page.html = post-content ; repli sur les compositions si la page est vide) ; le menu
       est l'entité de navigation « Menu principal » (bloc navigation sans liens internes → repli sur
       le dernier menu publié) créée par `structure.py`. Guide de modification dans le README.
-- [ ] Contenus : comptes X / YouTube (aucun), 20 contenus de lancement.
+- [x] **Fluent** (choisi à la place de GLPI) : Fluent Forms 6.2 + Fluent Support 2.5 installés.
+      `scripts/formulaires.py` (rejouable) : formulaires « Contact DSITD » (#4) et « Demande de compte »
+      (#5) en français avec consentement ARTCI ; démos supprimées ; Fluent Support : boîte « Assistance
+      DSITD » (web), portail sur `/services/assistance/` (page créée par structure.py, shortcode
+      `[fluent_support_portal]`), 9 catégories de tickets, message de connexion FR, PJ images+docs 5 Mo.
+      `structure.py` : page Services complète (catalogue, assistance, FAQ en blocs Détails, demande de
+      compte), jetons `{{FORM:Titre}}` → shortcode Fluent Forms. Thème v0.3.1 : styles formulaires/portail.
+      **SMTP non configuré** (décision utilisateur) : aucun e-mail ne part (notifications Fluent, WP).
+      Inscription libre au portail désactivée (`users_can_register`, non modifiable par l'API) :
+      comptes créés par l'admin ou à activer dans Réglages → Général.
+- [x] Menu (v0.3.2) : en-tête verrouillé sur le menu `menu-principal` (filtre `render_block_data`),
+      jamais sur deux lignes (≥ 1100 px une ligne, < 1100 px bouton « Menu »). Date de la barre du haut
+      rafraîchie aussi par le navigateur (Intl, fuseau du site).
+- [ ] Facebook SIGS : publications **illisibles sans connexion** (vérifié le 01/12/2026) → attendre
+      textes/photos de l'utilisateur, ou Smash Balloon + jeton de page Facebook.
+- [ ] Contenus : 2 actualités en **brouillon** (#56 réunion trimestrielle, épinglée, photo #55 ;
+      #57 atelier UXP) à compléter/publier par la Communication ; comptes X / YouTube (aucun) ;
+      20 contenus de lancement.

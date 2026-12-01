@@ -26,3 +26,33 @@ add_action(
 		}
 	}
 );
+
+// Rôle « Agent du ministère » pour l'Espace agents (lecture seule).
+add_action(
+	'init',
+	function () {
+		if ( ! get_role( 'dsitd_agent' ) ) {
+			add_role( 'dsitd_agent', 'Agent du ministère', array( 'read' => true ) );
+		}
+	}
+);
+
+// Members : rôles autorisés à voir une page (méta multiple _members_access_role), modifiables par l'API.
+add_action(
+	'init',
+	function () {
+		if ( ! function_exists( 'members_plugin' ) ) {
+			return;
+		}
+		register_post_meta(
+			'page',
+			'_members_access_role',
+			array(
+				'type'          => 'string',
+				'single'        => false,
+				'show_in_rest'  => true,
+				'auth_callback' => fn() => current_user_can( 'edit_pages' ),
+			)
+		);
+	}
+);

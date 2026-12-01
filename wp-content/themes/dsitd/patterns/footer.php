@@ -89,23 +89,11 @@
 <h2 class="wp-block-heading dsitd-pied__titre">Nous joindre</h2>
 <!-- /wp:heading -->
 
-<!-- wp:list {"className":"dsitd-pied__liste"} -->
-<ul class="wp-block-list dsitd-pied__liste"><!-- wp:list-item -->
-<li>Cité administrative, Tour A</li>
-<!-- /wp:list-item -->
+<!-- wp:dsitd/coordonnees {"className":"dsitd-pied__liste"} /-->
 
-<!-- wp:list-item -->
-<li>Plateau, Abidjan — Côte d'Ivoire</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Assistance SIGS : <a href="mailto:contact@sigs.ci">contact@sigs.ci</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item {"className":"is-contact"} -->
-<li class="is-contact"><a href="/contact/">Formulaire de contact</a></li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list --></div>
+<!-- wp:paragraph {"className":"dsitd-pied__contact"} -->
+<p class="dsitd-pied__contact"><a href="/contact/">Formulaire de contact</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 

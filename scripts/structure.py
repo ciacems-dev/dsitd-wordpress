@@ -63,12 +63,28 @@ A_COMPLETER = para("<em>[Contenu à compléter.]</em>")
 
 MOT_DU_DIRECTEUR = (
     titre("Mot du Directeur", ancre="mot-du-directeur")
+    + '<!-- wp:columns {"className":"dsitd-mot-directeur"} -->\n<div class="wp-block-columns dsitd-mot-directeur">'
+    + '<!-- wp:column {"width":"28%"} -->\n<div class="wp-block-column" style="flex-basis:28%">{{PHOTO_DIRECTEUR}}</div>\n<!-- /wp:column -->\n\n'
+    + '<!-- wp:column {"width":"72%"} -->\n<div class="wp-block-column" style="flex-basis:72%">'
     + "<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\">"
     + "<!-- wp:paragraph -->\n<p>Bienvenue sur le site de la Direction des Systèmes d'Information et de la Transformation Digitale (DSITD) du Ministère des Sports. Notre vision est de transformer la manière de gérer et de promouvoir le sport en intégrant des technologies de pointe dans un écosystème numérique cohérent. Le schéma directeur des systèmes d'information 2026-2030 et des plateformes performantes nous permettent d'optimiser la gestion des athlètes, des clubs et des fédérations, et d'assurer la traçabilité des carrières sportives.</p>\n<!-- /wp:paragraph -->\n\n"
     + "<!-- wp:paragraph -->\n<p>Au-delà des outils, la DSITD accompagne chaque structure du ministère dans sa transformation digitale : dématérialisation des procédures, sécurité des systèmes, renforcement des compétences numériques des agents. Ce site est le vôtre : vous y trouverez nos services, nos guides pratiques et l'actualité du numérique au service du sport.</p>\n<!-- /wp:paragraph -->\n\n"
     + "<!-- wp:paragraph -->\n<p>Comme le disait Nelson Mandela, « le sport a le pouvoir de changer le monde ». C'est avec cette conviction que nous avançons, ensemble, vers un sport ivoirien plus accessible, plus équitable et mieux connecté.</p>\n<!-- /wp:paragraph -->"
-    + "<cite><strong>Gninhoyo COULIBALY</strong>, Directeur des Systèmes d'Information et de la Transformation Digitale</cite></blockquote>\n<!-- /wp:quote -->\n\n"
+    + "<cite><strong>Gninhoyo COULIBALY</strong>, Directeur des Systèmes d'Information et de la Transformation Digitale</cite></blockquote>\n<!-- /wp:quote -->"
+    + "</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->\n\n"
 )
+
+PHOTO_DIRECTEUR_SLUG = "photo-directeur-dsitd"
+
+
+def bloc_photo(media):
+    """Bloc image de la photo du Directeur (médiathèque, identifiant photo-directeur-dsitd)."""
+    if not media:
+        return ""
+    alt = media.get("alt_text") or "Le Directeur de la DSITD"
+    return (f'<!-- wp:image {{"id":{media["id"]},"sizeSlug":"large","className":"dsitd-photo-directeur"}} -->\n'
+            f'<figure class="wp-block-image size-large dsitd-photo-directeur"><img src="{media["source_url"]}" alt="{alt}" class="wp-image-{media["id"]}"/>'
+            f'<figcaption class="wp-element-caption">Gninhoyo COULIBALY</figcaption></figure>\n<!-- /wp:image -->')
 
 MISSIONS = titre("Nos dix missions", ancre="missions") + para("Article 9 du décret n°2026-515 du 05 août 2026.") + liste([
     "Définir et piloter la stratégie du système d’information, notamment le schéma directeur.",
@@ -115,7 +131,8 @@ PAGES = [
      intro("Les prochaines sessions de formation et les rendez-vous de la DSITD.") + A_COMPLETER, 61),
     ("contact", "Contact", None,
      intro("Une question, une proposition de partenariat, une demande de formation ? Pour une panne ou un problème technique, utilisez plutôt la <a href=\"/services/#assistance\">demande d'assistance</a> : elle est traitée plus vite.")
-     + A_COMPLETER, 70),
+     + titre("Nos coordonnées") + "<!-- wp:dsitd/coordonnees /-->\n\n"
+     + titre("Écrire à la DSITD") + para("<em>[Formulaire de contact à venir.]</em>"), 70),
     ("espace-agents", "Espace agents", None,
      intro("Contenus réservés aux agents du Ministère des Sports : procédures internes, modèles de documents, suivi de vos demandes.")
      + A_COMPLETER, 80),
@@ -251,10 +268,14 @@ def main():
         else:
             wp.ecrire("POST", "dsitd_format", {"name": nom, "slug": slug}, nom)
 
+    media = wp.get("media", slug=PHOTO_DIRECTEUR_SLUG)
+    photo = bloc_photo(media[0] if media else None)
+
     print("\nPages")
     ids = {}
     for slug, titre_page, parent, contenu, ordre in PAGES:
         parent_id = ids.get(parent, 0) if parent else 0
+        contenu = contenu.replace("{{PHOTO_DIRECTEUR}}", photo)
         existante = trouver(wp, "pages", slug, parent_id if parent else None)
         donnees = {"title": titre_page, "slug": slug, "status": "publish", "parent": parent_id, "menu_order": ordre}
         if existante:

@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dsitd/coordonnees",
+	"title": "Coordonnées de la DSITD",
+	"category": "theme",
+	"icon": "admin-site-alt3",
+	"description": "Adresse, téléphone et e-mail (Réglages → Général).",
+	"textdomain": "dsitd",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "dsitd-blocks-editor",
+	"render": "file:./render.php"
+}

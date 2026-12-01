@@ -415,7 +415,8 @@ h2.is-petit { font-size: 24px; }
 .dsitd-pied__liste { list-style: none; margin: 0; padding: 0; line-height: 2; }
 .dsitd-pied a { color: var(--dsitd-bordure); text-decoration: none; }
 .dsitd-pied a:hover { color: #fff; text-decoration: underline; }
-.dsitd-pied .is-contact a { color: var(--dsitd-orange-bouton); font-weight: 600; }
+.dsitd-pied__contact { margin: 0; line-height: 2; }
+.dsitd-pied .is-contact a, .dsitd-pied__contact a { color: var(--dsitd-orange-bouton); font-weight: 600; }
 .dsitd-pied__bas {
 	border-top: 1px solid #333; padding: 16px 0; font-size: 13px; gap: 12px; margin-top: 0 !important;
 }
@@ -532,6 +533,15 @@ h2.is-petit { font-size: 24px; }
 	.dsitd-pf-carte { grid-template-columns: 1fr; }
 	.dsitd-encart { position: static; }
 }
+
+/* Coordonnées et photo du Directeur */
+.dsitd-coordonnees { list-style: none; margin: 0; padding: 0; }
+.dsitd-contenu-page .dsitd-coordonnees { line-height: 1.9; font-size: 16px; }
+.dsitd-mot-directeur { gap: 32px; align-items: flex-start; }
+.dsitd-photo-directeur { margin: 0; }
+.dsitd-photo-directeur img { width: 100%; height: auto; border-radius: 4px; border-bottom: 4px solid var(--dsitd-vert); }
+.dsitd-photo-directeur figcaption { font-size: 14px; color: var(--dsitd-gris-fonce); margin-top: 8px; }
+.dsitd-mot-directeur .wp-block-quote { margin-top: 0; }
 
 /* Menu : écrans moyens (portables 1024-1279 px) */
 @media (max-width: 1279px) {

@@ -577,9 +577,16 @@ h2.is-petit { font-size: 24px; }
 	.dsitd-menu .wp-block-navigation { font-size: 12px; }
 	.dsitd-menu .wp-block-navigation .wp-block-navigation-item__content { padding-inline: 7px; }
 }
-@media (max-width: 1199px) {
+/* Le menu ne passe jamais sur deux lignes : sous 1100 px, il devient le bouton « Menu ». */
+.dsitd-menu .wp-block-navigation__container { flex-wrap: nowrap; }
+.dsitd-menu .wp-block-navigation-item__content { white-space: nowrap; }
+@media (min-width: 1100px) and (max-width: 1199px) {
 	.dsitd-menu .wp-block-navigation { font-size: 11px; }
 	.dsitd-menu .wp-block-navigation .wp-block-navigation-item__content { padding-inline: 5px; }
+}
+@media (max-width: 1099px) {
+	.dsitd-menu .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex !important; }
+	.dsitd-menu .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none !important; }
 }
 
 /* ---------- Mobile ---------- */

@@ -155,6 +155,11 @@ fr_FR) puis `docker cp`. Comparer avec les maquettes par captures Playwright (13
       **SMTP non configuré** (décision utilisateur) : aucun e-mail ne part (notifications Fluent, WP).
       Inscription libre au portail désactivée (`users_can_register`, non modifiable par l'API) :
       comptes créés par l'admin ou à activer dans Réglages → Général.
+- [x] Menu (v0.3.2) : en-tête verrouillé sur le menu `menu-principal` (filtre `render_block_data`),
+      jamais sur deux lignes (≥ 1100 px une ligne, < 1100 px bouton « Menu »). Date de la barre du haut
+      rafraîchie aussi par le navigateur (Intl, fuseau du site).
+- [ ] Facebook SIGS : publications **illisibles sans connexion** (vérifié le 01/12/2026) → attendre
+      textes/photos de l'utilisateur, ou Smash Balloon + jeton de page Facebook.
 - [ ] Contenus : 2 actualités en **brouillon** (#56 réunion trimestrielle, épinglée, photo #55 ;
       #57 atelier UXP) à compléter/publier par la Communication ; comptes X / YouTube (aucun) ;
       20 contenus de lancement.

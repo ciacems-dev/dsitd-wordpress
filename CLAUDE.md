@@ -158,6 +158,16 @@ fr_FR) puis `docker cp`. Comparer avec les maquettes par captures Playwright (13
 - [x] Menu (v0.3.2) : en-tête verrouillé sur le menu `menu-principal` (filtre `render_block_data`),
       jamais sur deux lignes (≥ 1100 px une ligne, < 1100 px bouton « Menu »). Date de la barre du haut
       rafraîchie aussi par le navigateur (Intl, fuseau du site).
+- [x] **Sécurité / sauvegardes / SEO / agenda** (thème v0.3.3) : Wordfence 9.1 (⚠ désactive par défaut
+      les mots de passe d'application → option décochée par l'utilisateur ; à recocher en fin de projet
+      après révocation du mot de passe de CC_sys), WPS Hide Login (adresse de connexion = option `whl_page`,
+      exposée à l'API par `inc/extensions.php`), UpdraftPlus, Yoast SEO, The Events Calendar (archive
+      `/events/`), Members (rôle `dsitd_agent` créé par le thème ; méta `_members_access_role` exposée à
+      l'API pour les pages réservées). Akismet et Hello Dolly supprimés.
+      `structure.py` : pages Transformation digitale (SDSITD, démarches), Agenda (bloc agenda + lien
+      /events/), Espace agents (connexion + cartes) et 3 sous-pages réservées aux agents.
+      **Restant côté utilisateur (UI)** : 2FA Wordfence (son compte + rôles obligatoires), stockage
+      distant + planning UpdraftPlus, assistant Yoast (facultatif), slug TEC « evenements » (facultatif).
 - [ ] Facebook SIGS : publications **illisibles sans connexion** (vérifié le 01/12/2026) → attendre
       textes/photos de l'utilisateur, ou Smash Balloon + jeton de page Facebook.
 - [ ] Contenus : 2 actualités en **brouillon** (#56 réunion trimestrielle, épinglée, photo #55 ;

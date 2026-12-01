@@ -572,6 +572,23 @@ h2.is-petit { font-size: 24px; }
 .dsitd-faq p { color: var(--dsitd-gris-fonce); font-size: 15px; margin: 0; }
 .dsitd-service p { margin: 0; }
 
+/* Tableaux de contenu */
+.dsitd-tableau table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.dsitd-tableau th { background: var(--dsitd-vert); color: #fff; text-align: left; font-weight: 600; padding: 10px 14px; border: 0; }
+.dsitd-tableau td { padding: 10px 14px; border: 0; border-bottom: 1px solid var(--dsitd-bordure); vertical-align: top; }
+.dsitd-tableau tbody tr:nth-child(even) td { background: #FAFAFA; }
+
+/* Connexion (Espace agents) */
+.dsitd-connexion form { max-width: 420px; background: var(--dsitd-fond-gris); padding: 22px 24px; border-top: 4px solid var(--dsitd-vert); }
+.dsitd-connexion label { display: block; font-weight: 600; margin-bottom: 4px; }
+.dsitd-connexion input[type=text], .dsitd-connexion input[type=password] {
+	width: 100%; box-sizing: border-box; border: 1px solid #C8C8C8; border-radius: 4px; padding: 10px 12px; font-family: inherit; font-size: 15px;
+}
+.dsitd-connexion input[type=submit] {
+	background: var(--dsitd-vert); color: #fff; border: 0; border-radius: 4px; padding: 11px 22px; font-weight: 600; font-family: inherit; cursor: pointer;
+}
+.dsitd-connexion input[type=submit]:hover { background: var(--dsitd-vert-fonce); }
+
 /* Menu : écrans moyens (portables 1024-1279 px) */
 @media (max-width: 1279px) {
 	.dsitd-menu .wp-block-navigation { font-size: 12px; }

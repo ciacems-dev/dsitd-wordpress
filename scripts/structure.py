@@ -171,6 +171,74 @@ MENU_PRINCIPAL = [
     ("Bibliothèque", "/bibliotheque/"), ("Actualités", "/actualites/"), ("Contact", "/contact/"),
 ]
 
+def tableau(entetes, lignes):
+    th = "".join(f"<th>{e}</th>" for e in entetes)
+    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in l) + "</tr>" for l in lignes)
+    return (f'<!-- wp:table {{"className":"dsitd-tableau"}} -->\n<figure class="wp-block-table dsitd-tableau"><table>'
+            f'<thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></figure>\n<!-- /wp:table -->\n\n')
+
+
+TRANSFORMATION = (
+    intro("Où en est le passage au numérique du Ministère des Sports : le schéma directeur 2026-2030, les démarches déjà dématérialisées et les chantiers en cours.")
+    + titre("Le Schéma Directeur du SI et de la Transformation Digitale 2026-2030", ancre="sdsitd")
+    + para("Le SDSITD fixe, pour cinq ans, les priorités numériques du ministère et de ses structures : applications à développer, infrastructures, sécurité, données et compétences. Il garantit que chaque projet s'inscrit dans une trajectoire commune plutôt que de multiplier des outils isolés.")
+    + tableau(["Étape", "Contenu", "Période", "Statut"], [
+        ["État des lieux des actifs numériques", "Inventaire des applications, équipements et données des structures du ministère.", "Oct.–nov. 2026", "En cours"],
+        ["Étude du schéma directeur", "Diagnostic, vision cible et portefeuille de projets.", "À préciser", "En préparation"],
+        ["Validation", "Examen et adoption par les organes de gouvernance de l’étude.", "À préciser", "À venir"],
+        ["Mise en œuvre", "Réalisation des projets par vagues, suivi des indicateurs et revue annuelle.", "2027–2030", "À venir"],
+    ])
+    + titre("Démarches dématérialisées", ancre="demarches")
+    + tableau(["Démarche", "Pour qui", "Plateforme", "Statut"], [
+        ["Délivrance des licences sportives", "Fédérations, clubs, athlètes", "<a href=\"/plateformes/sigs/\">SIGS</a>", "En ligne"],
+        ["Rapports d’activités des fédérations", "Fédérations sportives", "<a href=\"/plateformes/sigs/\">SIGS</a>", "En ligne"],
+        ["Remontées des directions régionales et départementales", "DR et DD", "<a href=\"/plateformes/sigs/\">SIGS</a>", "En ligne"],
+        ["Détection des jeunes talents sportifs", "Détecteurs, DR/DD, fédérations", "<a href=\"/plateformes/plateforme-jts/\">Plateforme JTS</a>", "Phase pilote"],
+        ["Suivi du contrôle interne", "EMCS-CI et points focaux", "<a href=\"/plateformes/emcs-ci/\">EMCS-CI</a>", "En ligne"],
+    ])
+    + para("Votre structure a une procédure papier à numériser ? <a href=\"/services/assistance/\">Faites-en la demande</a>.", "dsitd-encadre-gris")
+    + titre("Interopérabilité de l'administration", ancre="interoperabilite")
+    + para("La DSITD participe aux travaux nationaux sur l'échange sécurisé de données entre administrations, dont l'atelier eServices de la plateforme d'interopérabilité UXP (octobre 2026). Objectif : que les données sportives circulent sans ressaisie entre le ministère et les autres services de l'État.")
+    + para("<a href=\"/category/interoperabilite/\">Lire les actualités sur l’interopérabilité</a>")
+    + titre("Compétences numériques des agents", ancre="competences")
+    + para("Sessions de formation aux outils du ministère, sensibilisation à la cybersécurité et accompagnement au changement pour chaque nouvel outil déployé.")
+    + para("<a href=\"/actualites/agenda/\">Voir l’agenda des formations</a>")
+)
+
+AGENDA = (
+    intro("Les prochaines sessions de formation, ateliers et rendez-vous de la DSITD.")
+    + '<!-- wp:dsitd/agenda {"nombre":10} /-->\n\n'
+    + bouton("Voir le calendrier complet", "/events/")
+)
+
+
+def carte_lien(nom, desc, url):
+    return ('<!-- wp:group {"className":"dsitd-service","layout":{"type":"flex","orientation":"vertical"}} -->\n'
+            '<div class="wp-block-group dsitd-service">' + titre(f'<a href="{url}">{nom}</a>', 3) + para(desc)
+            + '</div>\n<!-- /wp:group -->\n\n')
+
+
+ESPACE_AGENTS = (
+    intro("Contenus réservés aux agents du Ministère des Sports : procédures internes, modèles de documents, suivi de vos demandes.")
+    + titre("Connexion", ancre="connexion")
+    + '<!-- wp:loginout {"displayLoginAsForm":true,"redirectToCurrent":true,"className":"dsitd-connexion"} /-->\n\n'
+    + para("Vous n’avez pas encore d’accès ? <a href=\"/services/#compte\">Demander un accès</a>. "
+           "La double authentification est demandée aux comptes rédacteurs et administrateurs.")
+    + titre("Ce que vous trouverez une fois connecté")
+    + '<!-- wp:group {"className":"dsitd-services","layout":{"type":"grid","minimumColumnWidth":"280px"}} -->\n<div class="wp-block-group dsitd-services">'
+    + carte_lien("Mes demandes", "Suivi de vos tickets d’assistance et de vos demandes de compte.", "/services/assistance/")
+    + carte_lien("Procédures internes", "Circuits de validation, notes de service et modes opératoires de la DSITD.", "/espace-agents/procedures-internes/")
+    + carte_lien("Modèles de documents", "Courriers, notes techniques, fiches d’expression de besoin.", "/espace-agents/modeles-de-documents/")
+    + carte_lien("Accès aux outils", "Liens vers EMCS-CI et les applications réservées aux agents.", "/plateformes/")
+    + carte_lien("Formations", "Supports de cours et inscriptions aux prochaines sessions.", "/actualites/agenda/")
+    + carte_lien("Annuaire interne", "Coordonnées détaillées des agents et des points focaux.", "/espace-agents/annuaire-interne/")
+    + '</div>\n<!-- /wp:group -->\n\n'
+)
+
+# Pages réservées (extension Members) : rôles autorisés.
+ROLES_AGENTS = ["administrator", "editor", "author", "contributor", "dsitd_agent"]
+RESTREINTES = {"procedures-internes": ROLES_AGENTS, "modeles-de-documents": ROLES_AGENTS, "annuaire-interne": ROLES_AGENTS}
+
 # (slug, titre, parent, contenu, ordre)
 PAGES = [
     ("accueil", "Accueil", None, ACCUEIL, 0),
@@ -189,21 +257,22 @@ PAGES = [
      + composition("page-cybersecurite"), 30),
     ("signaler-un-incident", "Signaler un incident", "cybersecurite",
      intro("Que faire en cas d'incident de sécurité : les premiers gestes et les contacts à prévenir.") + composition("page-signaler-incident"), 31),
-    ("transformation-digitale", "Transformation digitale", None,
-     intro("Où en est le passage au numérique du Ministère des Sports : le schéma directeur 2026-2030, les démarches déjà dématérialisées et les chantiers en cours.")
-     + A_COMPLETER, 40),
+    ("transformation-digitale", "Transformation digitale", None, TRANSFORMATION, 40),
     ("bibliotheque", "Bibliothèque", None,
      intro("Textes de référence, chartes, manuels et modèles de documents à télécharger.") + composition("page-bibliotheque"), 50),
     ("actualites", "Actualités", None, "", 60),
-    ("agenda", "Agenda et formations", "actualites",
-     intro("Les prochaines sessions de formation et les rendez-vous de la DSITD.") + A_COMPLETER, 61),
+    ("agenda", "Agenda et formations", "actualites", AGENDA, 61),
     ("contact", "Contact", None,
      intro("Une question, une proposition de partenariat, une demande de formation ? Pour une panne ou un problème technique, utilisez plutôt la <a href=\"/services/#assistance\">demande d'assistance</a> : elle est traitée plus vite.")
      + titre("Nos coordonnées") + "<!-- wp:dsitd/coordonnees /-->\n\n"
      + titre("Écrire à la DSITD") + formulaire("Contact DSITD"), 70),
-    ("espace-agents", "Espace agents", None,
-     intro("Contenus réservés aux agents du Ministère des Sports : procédures internes, modèles de documents, suivi de vos demandes.")
-     + A_COMPLETER, 80),
+    ("espace-agents", "Espace agents", None, ESPACE_AGENTS, 80),
+    ("procedures-internes", "Procédures internes", "espace-agents",
+     intro("Circuits de validation, notes de service et modes opératoires de la DSITD.") + A_COMPLETER, 81),
+    ("modeles-de-documents", "Modèles de documents", "espace-agents",
+     intro("Courriers, notes techniques, fiches d’expression de besoin.") + A_COMPLETER, 82),
+    ("annuaire-interne", "Annuaire interne", "espace-agents",
+     intro("Coordonnées détaillées des agents et des points focaux.") + A_COMPLETER, 83),
     ("mentions-legales", "Mentions légales", None, A_COMPLETER, 90),
     ("donnees-personnelles", "Données personnelles", None, A_COMPLETER, 91),
     ("accessibilite", "Accessibilité", None, A_COMPLETER, 92),
@@ -359,6 +428,8 @@ def main():
         contenu = inserer_formulaires(contenu.replace("{{PHOTO_DIRECTEUR}}", photo))
         existante = trouver(wp, "pages", slug, parent_id if parent else None)
         donnees = {"title": titre_page, "slug": slug, "status": "publish", "parent": parent_id, "menu_order": ordre}
+        if slug in RESTREINTES:
+            donnees["meta"] = {"_members_access_role": RESTREINTES[slug]}
         if existante:
             ids[slug] = existante["id"]
             if a.mettre_a_jour and contenu:

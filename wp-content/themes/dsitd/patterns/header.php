@@ -62,18 +62,7 @@ $img = esc_url( get_theme_file_uri( 'assets/images/' ) );
 <!-- /wp:group -->
 
 <!-- wp:group {"tagName":"div","className":"dsitd-menu","layout":{"type":"constrained"}} -->
-<div class="wp-block-group dsitd-menu"><!-- wp:navigation {"textColor":"blanc","overlayBackgroundColor":"vert","overlayTextColor":"blanc","overlayMenu":"mobile","align":"wide","ariaLabel":"Navigation principale","style":{"spacing":{"blockGap":"0px"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"left"}} -->
-<!-- wp:navigation-link {"label":"Accueil","url":"/","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"La DSITD","url":"/la-dsitd/","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Plateformes","url":"/plateformes/","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Services & assistance","url":"/services/","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Cybersécurité","url":"/cybersecurite/","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Astuces & tutos","url":"/astuces/","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Transformation digitale","url":"/transformation-digitale/","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Bibliothèque","url":"/bibliotheque/","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Actualités","url":"/actualites/","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Contact","url":"/contact/","kind":"custom"} /-->
-<!-- /wp:navigation --></div>
+<div class="wp-block-group dsitd-menu"><!-- wp:navigation {"textColor":"blanc","overlayBackgroundColor":"vert","overlayTextColor":"blanc","overlayMenu":"mobile","align":"wide","ariaLabel":"Navigation principale","style":{"spacing":{"blockGap":"0px"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"left"}} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"tagName":"div","className":"dsitd-flash-zone","layout":{"type":"constrained"}} -->

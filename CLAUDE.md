@@ -141,4 +141,8 @@ fr_FR) puis `docker cp`. Comparer avec les maquettes par captures Playwright (13
       Valeurs par défaut : +225 07 79 32 85 48 (provisoire), dsi.sportci@gmail.com, page Facebook
       **SIGS** (pas de page DSITD). Photo du Directeur : média `photo-directeur-dsitd` (id 47),
       insérée par `structure.py` (jeton `{{PHOTO_DIRECTEUR}}`).
+- [x] **Édition autonome** (thème v0.3.0) : l'accueil est le contenu de la page « Accueil »
+      (front-page.html = post-content ; repli sur les compositions si la page est vide) ; le menu
+      est l'entité de navigation « Menu principal » (bloc navigation sans liens internes → repli sur
+      le dernier menu publié) créée par `structure.py`. Guide de modification dans le README.
 - [ ] Contenus : comptes X / YouTube (aucun), 20 contenus de lancement.

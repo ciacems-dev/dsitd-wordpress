@@ -37,16 +37,25 @@ Documents de référence fournis par l'utilisateur (non versionnés, à redemand
 
 | Élément | Valeur |
 |---|---|
-| Site de **test / préproduction** | https://ecab2.mds-dsi.org (VPS + Dokploy) |
-| Site **final** | Autre VPS et autre domaine, plus tard (même dépôt, nouvelles variables) |
+| Site de **production** | https://mds-dsi.org (+ www → redirigé), VPS `46.202.170.218` |
+| Panneau Dokploy (prod) | https://panel.mds-dsi.org — projet **DSITD**, service Compose **wordpress** (`composeId` `xW3Q1Rgy-An3MPkl1Fzry`, appName `compose-bypass-virtual-panel-h7v7eg`) |
+| Ancien site de test | https://ecab2.mds-dsi.org (autre VPS `72.61.106.181`) — hors service depuis le changement de DNS |
 | Dépôt | `ciacems-dev/dsitd-wordpress` (transféré depuis `CIACEMS-TEAM`) |
 | Déploiement | Dokploy, service Compose existant, fournisseur GitHub, branche `main`, `./docker-compose.yml`, déclenchement **On Push** |
-| Variables Dokploy | `DB_NAME`, `DB_PASSWORD`, `WP_DOMAIN` |
+| Variables Dokploy | `DB_NAME=dsitd`, `DB_PASSWORD` (aléatoire, jamais affiché), `WP_DOMAIN=mds-dsi.org` |
+| Montage fichier | `uploads.ini` (Dokploy *Mounts*, → `../files/uploads.ini`) : limites PHP 64 Mo |
 | WordPress | 7.1.5, PHP 8.3 (Apache), MySQL 8.4, langue fr_FR |
 
 - **Ne jamais créer un nouveau service Dokploy** pour ce site : les volumes `wp_app` / `wp_data`
   (base + médias) sont liés au service existant.
 - Le domaine et HTTPS sont gérés dans l'onglet *Domains* de Dokploy (labels Traefik ajoutés par Dokploy).
+- Le VPS de prod héberge aussi d'anciens sites servis par OpenLiteSpeed via le fichier Traefik
+  `/etc/dokploy/traefik/dynamic/legacy-sites.yml`. Le routeur `ols-mds-dsi` ne garde que
+  `api.mds-dsi.org` et `ecab.mds-dsi.org` (mds-dsi.org et www retirés le 01/12/2026 pour WordPress).
+  Ne pas toucher aux autres routeurs (cpvoman.net…) ni au projet Dokploy `ECAB_MDS_DSITD`.
+- **API Dokploy** : clé enregistrée comme network secret (en-tête `x-api-key`) pour
+  `panel.mds-dsi.org` ; utiliser `curl -H "x-api-key: proxy-injected" https://panel.mds-dsi.org/api/<route>`
+  (schéma : `/api/settings.getOpenApiDocument`, Dokploy v0.31.6).
 - Le thème est copié dans l'image puis synchronisé dans le volume à chaque démarrage
   (`docker/dsitd-entrypoint.sh`). Modifier le thème **dans le code**, pas dans l'éditeur de site
   (les retouches de l'éditeur de site vivent en base et ne suivent pas le dépôt).
@@ -54,7 +63,8 @@ Documents de référence fournis par l'utilisateur (non versionnés, à redemand
 ### Accès à l'API WordPress
 - Utilisateur WordPress **`CC_sys`** (administrateur) + mot de passe d'application.
 - L'identifiant est enregistré comme *network secret* (type **Basic**) sur l'environnement cloud
-  « Default » pour l'hôte `ecab2.mds-dsi.org` : le proxy l'injecte, ne jamais demander le mot de passe
+  « Default » pour l'hôte `ecab2.mds-dsi.org` (site de test). **Pour la prod, un compte `CC_sys` et
+  un nouveau secret pour `mds-dsi.org` restent à créer** : le proxy l'injecte, ne jamais demander le mot de passe
   en clair. Test : `curl -s https://ecab2.mds-dsi.org/wp-json/wp/v2/users/me?context=edit`.
 - Historique de dépannage : `rest_not_logged_in` venait d'un mot de passe d'application absent sur
   `CC_sys` (résolu). L'en-tête Authorization passe bien jusqu'à PHP.
@@ -104,8 +114,10 @@ fr_FR) puis `docker cp`. Comparer avec les maquettes par captures Playwright (13
 - [x] **Étape 1** — Thème : socle, en-tête, pied de page, accueil fidèle à la maquette, CPT,
       Dockerfile/compose (PR #1), image d'aperçu + menu écrans moyens, v0.1.1 (PR #2).
       Thème déployé sur ecab2.mds-dsi.org.
-- [ ] Activer le thème « DSITD » sur le site de test (encore Twenty Twenty-Five ; demander à
-      l'utilisateur s'il veut que ce soit fait par l'API).
+- [x] **Production** : projet Dokploy DSITD créé par l'API, routeur hérité corrigé, domaines
+      mds-dsi.org + www en HTTPS, premier déploiement OK (thème 0.1.1 présent).
+- [ ] Installation WordPress (écran d'installation) par l'utilisateur, puis compte `CC_sys` +
+      mot de passe d'application + secret réseau pour `mds-dsi.org`, puis activation du thème.
 - [ ] **Étape 2** — Structure via l'API, sous forme de **script rejouable** versionné dans le dépôt
       (pour le site final) : pages de l'arborescence, page d'accueil statique + page Actualités,
       catégories, formats d'astuces, titre « DSITD — Ministère des Sports », permaliens.

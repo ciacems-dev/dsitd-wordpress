@@ -105,9 +105,19 @@ ORGANIGRAMME = titre("Organigramme", ancre="organigramme") + liste([
     "<strong>Sous-direction de l'Exploitation, des Infrastructures et de la Sécurité du SI</strong> — Service des Infrastructures et des Plateformes Numériques ; Service de la Sécurité des SI et de la Protection des Données ; Service du Support Utilisateurs et de la Qualité des Services Numériques.",
 ])
 
+ACCUEIL = "\n\n".join(composition(f"accueil-{x}") for x in
+                       ["une", "actualites", "astuces", "plateformes", "services", "ressources", "lettre"])
+
+MENU_PRINCIPAL = [
+    ("Accueil", "/"), ("La DSITD", "/la-dsitd/"), ("Plateformes", "/plateformes/"),
+    ("Services & assistance", "/services/"), ("Cybersécurité", "/cybersecurite/"),
+    ("Astuces & tutos", "/astuces/"), ("Transformation digitale", "/transformation-digitale/"),
+    ("Bibliothèque", "/bibliotheque/"), ("Actualités", "/actualites/"), ("Contact", "/contact/"),
+]
+
 # (slug, titre, parent, contenu, ordre)
 PAGES = [
-    ("accueil", "Accueil", None, "", 0),
+    ("accueil", "Accueil", None, ACCUEIL, 0),
     ("la-dsitd", "La DSITD", None,
      intro("La Direction des Systèmes d'Information et de la Transformation Digitale est instituée par l'article 9 du décret n°2026-515 du 05 août 2026 portant organisation du Ministère des Sports. Elle remplace l'ancienne Direction des Systèmes d'Information.")
      + MOT_DU_DIRECTEUR + MISSIONS + ORGANIGRAMME, 10),
@@ -287,6 +297,17 @@ def main():
         else:
             res = wp.ecrire("POST", "pages", {**donnees, "content": contenu}, titre_page)
             ids[slug] = res.get("id", 0)
+
+    print("\nMenu principal (Apparence → Éditeur → Navigation)")
+    menus = wp.get("navigation", search="Menu principal", status="publish,draft", context="edit")
+    contenu_menu = "\n".join(
+        "<!-- wp:navigation-link " + json.dumps({"label": l, "url": u, "kind": "custom"}, ensure_ascii=False) + " /-->"
+        for l, u in MENU_PRINCIPAL)
+    if menus:
+        print("  = Menu principal")
+    else:
+        wp.ecrire("POST", "navigation", {"title": "Menu principal", "status": "publish", "content": contenu_menu},
+                  "Menu principal (10 liens)")
 
     print("\nPlateformes")
     for p in PLATEFORMES:

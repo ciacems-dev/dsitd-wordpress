@@ -80,3 +80,23 @@ add_action(
 		);
 	}
 );
+
+/**
+ * Compositions de la page d'accueil, dans l'ordre de la maquette.
+ */
+function dsitd_accueil_par_defaut(): string {
+	$sections = array( 'une', 'actualites', 'astuces', 'plateformes', 'services', 'ressources', 'lettre' );
+	return implode( "\n\n", array_map( fn( $s ) => '<!-- wp:pattern {"slug":"dsitd/accueil-' . $s . '"} /-->', $sections ) );
+}
+
+// Page d'accueil encore vide (installation neuve) : afficher les sections par défaut.
+add_filter(
+	'the_content',
+	function ( $contenu ) {
+		if ( is_front_page() && get_the_ID() === (int) get_option( 'page_on_front' ) && '' === trim( (string) get_post_field( 'post_content', get_the_ID() ) ) ) {
+			return do_blocks( dsitd_accueil_par_defaut() );
+		}
+		return $contenu;
+	},
+	1
+);

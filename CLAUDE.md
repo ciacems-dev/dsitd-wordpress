@@ -125,7 +125,15 @@ fr_FR) puis `docker cp`. Comparer avec les maquettes par captures Playwright (13
       organigramme), 6 catégories (« Non classé » renommée « Vie de la direction »), formats
       Fiche/Vidéo/Astuce, plateformes SIGS / JTS / EMCS-CI, réglages (titre, Africa/Abidjan,
       accueil statique + page Actualités, commentaires fermés), contenus d'exemple supprimés.
-- [ ] **Étape 3** — Gabarits des rubriques (fiche plateforme, archive plateformes, alerte, astuce,
-      document) d'après les maquettes, puis extensions du cahier.
-- [ ] Contenus : armoiries officielles, coordonnées du pied de page, liens réseaux sociaux,
-      20 contenus de lancement, mot du Directeur (texte dans le cahier §2 ter).
+- [~] **Étape 3** (branche `etape3-rubriques`, thème v0.2.0) — fait : gabarits Plateformes
+      (liste + fiche), Astuces (grille + sujets + fiche), Alertes (liste + fiche) ; compositions
+      `page-cybersecurite`, `page-signaler-incident`, `page-bibliotheque` ; armoiries, lien Facebook
+      (https://www.facebook.com/share/1CdvWHiMAk/), adresse « Cité administrative, Tour A — Plateau,
+      Abidjan ». 3 manuels SIGS v1.2 téléversés (médias 27-29).
+      **Après fusion + déploiement** : `python3 scripts/structure.py https://mds-dsi.org --appliquer
+      --mettre-a-jour` pour basculer les pages rubriques sur les compositions.
+      Reste : pages Services, Transformation digitale, Contact, Espace agents, Actualités/agenda
+      (maquettes correspondantes), puis extensions du cahier (formulaires, Download Monitor,
+      agenda, sécurité 2FA, SEO, sauvegardes).
+- [ ] Contenus : téléphone et e-mail institutionnels DSITD (inconnus ; `contact@sigs.ci` = assistance
+      SIGS uniquement), comptes X / YouTube (aucun pour l'instant), 20 contenus de lancement.

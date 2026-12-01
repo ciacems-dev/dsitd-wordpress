@@ -28,9 +28,7 @@ $img = esc_url( get_theme_file_uri( 'assets/images/' ) );
 <p class="is-agents"><a href="/espace-agents/">Espace agents</a></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"is-reseaux"} -->
-<p class="is-reseaux"><a href="https://www.facebook.com/share/1CdvWHiMAk/" rel="noopener" target="_blank">Facebook<span class="screen-reader-text"> (nouvel onglet)</span></a></p>
-<!-- /wp:paragraph --></div>
+<!-- wp:dsitd/reseaux /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

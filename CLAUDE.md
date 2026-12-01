@@ -135,5 +135,10 @@ fr_FR) puis `docker cp`. Comparer avec les maquettes par captures Playwright (13
       Reste : pages Services, Transformation digitale, Contact, Espace agents, Actualités/agenda
       (maquettes correspondantes), puis extensions du cahier (formulaires, Download Monitor,
       agenda, sécurité 2FA, SEO, sauvegardes).
-- [ ] Contenus : téléphone et e-mail institutionnels DSITD (inconnus ; `contact@sigs.ci` = assistance
-      SIGS uniquement), comptes X / YouTube (aucun pour l'instant), 20 contenus de lancement.
+- [x] Coordonnées **modifiables dans Réglages → Général** (`inc/coordonnees.php`, options
+      `dsitd_adresse`, `dsitd_telephone`, `dsitd_email`, `dsitd_facebook`, exposées à l'API settings) ;
+      blocs `dsitd/coordonnees` (pied de page, Contact) et `dsitd/reseaux` (barre du haut).
+      Valeurs par défaut : +225 07 79 32 85 48 (provisoire), dsi.sportci@gmail.com, page Facebook
+      **SIGS** (pas de page DSITD). Photo du Directeur : média `photo-directeur-dsitd` (id 47),
+      insérée par `structure.py` (jeton `{{PHOTO_DIRECTEUR}}`).
+- [ ] Contenus : comptes X / YouTube (aucun), 20 contenus de lancement.

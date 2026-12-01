@@ -1,0 +1,33 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","area":"header","className":"dsitd-site-entete"} /-->
+
+<!-- wp:group {"tagName":"main","className":"dsitd-main dsitd-archive dsitd-archive-plateformes","layout":{"type":"constrained"}} -->
+<main class="wp-block-group dsitd-main dsitd-archive dsitd-archive-plateformes"><!-- wp:group {"align":"full","className":"dsitd-bandeau-page","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull dsitd-bandeau-page"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:dsitd/fil-ariane /-->
+
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Nos plateformes numériques</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"dsitd-intro"} -->
+<p class="dsitd-intro">Les applications conçues et exploitées par la DSITD pour le ministère, les directions régionales et départementales, les fédérations et les clubs. Pour chacune : à quoi elle sert, qui y accède et comment obtenir un compte.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":21,"query":{"perPage":50,"pages":0,"offset":0,"postType":"dsitd_plateforme","order":"asc","orderBy":"date","inherit":true},"align":"wide","className":"dsitd-section dsitd-pf-liste"} -->
+<div class="wp-block-query alignwide dsitd-section dsitd-pf-liste"><!-- wp:post-template -->
+<!-- wp:dsitd/plateforme-carte /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"className":"dsitd-vide"} -->
+<p class="dsitd-vide">Aucune plateforme publiée pour le moment.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query -->
+
+<!-- wp:pattern {"slug":"dsitd/bande-assistance"} /--></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","area":"footer","className":"dsitd-site-pied"} /-->

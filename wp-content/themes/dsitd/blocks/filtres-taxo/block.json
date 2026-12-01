@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dsitd/filtres-taxo",
+	"title": "Filtres par sujet",
+	"category": "theme",
+	"icon": "admin-site-alt3",
+	"description": "Pastilles de filtre vers les sujets d'une taxonomie.",
+	"textdomain": "dsitd",
+	"attributes": {
+		"taxonomie": {
+			"type": "string",
+			"default": "dsitd_sujet"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "dsitd-blocks-editor",
+	"render": "file:./render.php"
+}

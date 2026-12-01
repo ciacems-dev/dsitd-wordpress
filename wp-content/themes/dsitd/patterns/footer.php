@@ -91,15 +91,15 @@
 
 <!-- wp:list {"className":"dsitd-pied__liste"} -->
 <ul class="wp-block-list dsitd-pied__liste"><!-- wp:list-item -->
-<li>[Adresse de la DSITD]</li>
+<li>Cité administrative, Tour A</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>[Téléphone]</li>
+<li>Plateau, Abidjan — Côte d'Ivoire</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>[E-mail institutionnel]</li>
+<li>Assistance SIGS : <a href="mailto:contact@sigs.ci">contact@sigs.ci</a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item {"className":"is-contact"} -->

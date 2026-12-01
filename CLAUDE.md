@@ -63,9 +63,11 @@ Documents de référence fournis par l'utilisateur (non versionnés, à redemand
 ### Accès à l'API WordPress
 - Utilisateur WordPress **`CC_sys`** (administrateur) + mot de passe d'application.
 - L'identifiant est enregistré comme *network secret* (type **Basic**) sur l'environnement cloud
-  « Default » pour l'hôte `ecab2.mds-dsi.org` (site de test). **Pour la prod, un compte `CC_sys` et
-  un nouveau secret pour `mds-dsi.org` restent à créer** : le proxy l'injecte, ne jamais demander le mot de passe
-  en clair. Test : `curl -s https://ecab2.mds-dsi.org/wp-json/wp/v2/users/me?context=edit`.
+  « Default » pour l'hôte **`mds-dsi.org`** (prod ; un autre existe pour l'ancien `ecab2.mds-dsi.org`) :
+  le proxy l'injecte, ne jamais demander le mot de passe en clair.
+  Test : `curl -s https://mds-dsi.org/wp-json/wp/v2/users/me?context=edit`.
+- L'API REST ne permet **ni d'activer un thème ni de changer les permaliens** : demander à l'utilisateur
+  (Apparence → Thèmes ; Réglages → Permaliens, réglés sur « Titre de la publication » `/%postname%/`).
 - Historique de dépannage : `rest_not_logged_in` venait d'un mot de passe d'application absent sur
   `CC_sys` (résolu). L'en-tête Authorization passe bien jusqu'à PHP.
 
@@ -116,12 +118,22 @@ fr_FR) puis `docker cp`. Comparer avec les maquettes par captures Playwright (13
       Thème déployé sur ecab2.mds-dsi.org.
 - [x] **Production** : projet Dokploy DSITD créé par l'API, routeur hérité corrigé, domaines
       mds-dsi.org + www en HTTPS, premier déploiement OK (thème 0.1.1 présent).
-- [ ] Installation WordPress (écran d'installation) par l'utilisateur, puis compte `CC_sys` +
-      mot de passe d'application + secret réseau pour `mds-dsi.org`, puis activation du thème.
-- [ ] **Étape 2** — Structure via l'API, sous forme de **script rejouable** versionné dans le dépôt
-      (pour le site final) : pages de l'arborescence, page d'accueil statique + page Actualités,
-      catégories, formats d'astuces, titre « DSITD — Ministère des Sports », permaliens.
-- [ ] **Étape 3** — Gabarits des rubriques (fiche plateforme, archive plateformes, alerte, astuce,
-      document) d'après les maquettes, puis extensions du cahier.
-- [ ] Contenus : armoiries officielles, coordonnées du pied de page, liens réseaux sociaux,
-      20 contenus de lancement, mot du Directeur (texte dans le cahier §2 ter).
+- [x] WordPress installé, compte `CC_sys` + secret réseau `mds-dsi.org`, thème DSITD **actif**,
+      permaliens `/%postname%/`.
+- [x] **Étape 2** — `scripts/structure.py` (rejouable, simulation par défaut, `--appliquer`) appliqué
+      en prod le 01/12/2026 : 16 pages (dont La DSITD avec mot du Directeur, 10 missions,
+      organigramme), 6 catégories (« Non classé » renommée « Vie de la direction »), formats
+      Fiche/Vidéo/Astuce, plateformes SIGS / JTS / EMCS-CI, réglages (titre, Africa/Abidjan,
+      accueil statique + page Actualités, commentaires fermés), contenus d'exemple supprimés.
+- [~] **Étape 3** (branche `etape3-rubriques`, thème v0.2.0) — fait : gabarits Plateformes
+      (liste + fiche), Astuces (grille + sujets + fiche), Alertes (liste + fiche) ; compositions
+      `page-cybersecurite`, `page-signaler-incident`, `page-bibliotheque` ; armoiries, lien Facebook
+      (https://www.facebook.com/share/1CdvWHiMAk/), adresse « Cité administrative, Tour A — Plateau,
+      Abidjan ». 3 manuels SIGS v1.2 téléversés (médias 27-29).
+      **Après fusion + déploiement** : `python3 scripts/structure.py https://mds-dsi.org --appliquer
+      --mettre-a-jour` pour basculer les pages rubriques sur les compositions.
+      Reste : pages Services, Transformation digitale, Contact, Espace agents, Actualités/agenda
+      (maquettes correspondantes), puis extensions du cahier (formulaires, Download Monitor,
+      agenda, sécurité 2FA, SEO, sauvegardes).
+- [ ] Contenus : téléphone et e-mail institutionnels DSITD (inconnus ; `contact@sigs.ci` = assistance
+      SIGS uniquement), comptes X / YouTube (aucun pour l'instant), 20 contenus de lancement.

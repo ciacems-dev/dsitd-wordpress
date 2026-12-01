@@ -1,0 +1,47 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","area":"header","className":"dsitd-site-entete"} /-->
+
+<!-- wp:group {"tagName":"main","className":"dsitd-main dsitd-archive dsitd-archive-alertes","layout":{"type":"constrained"}} -->
+<main class="wp-block-group dsitd-main dsitd-archive dsitd-archive-alertes"><!-- wp:group {"align":"full","className":"dsitd-bandeau-page","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull dsitd-bandeau-page"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:dsitd/fil-ariane /-->
+
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Alertes de sécurité</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"dsitd-intro"} -->
+<p class="dsitd-intro">Les alertes relayées par le RSSI du ministère à partir du CI-CERT et de l’ANSSI-CI : ce qui se passe, qui est concerné et la conduite à tenir.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":23,"query":{"perPage":20,"pages":0,"offset":0,"postType":"dsitd_alerte","order":"desc","orderBy":"date","inherit":true},"align":"wide","className":"dsitd-section dsitd-alertes"} -->
+<div class="wp-block-query alignwide dsitd-section dsitd-alertes"><!-- wp:post-template -->
+<!-- wp:group {"className":"dsitd-alerte","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<div class="wp-block-group dsitd-alerte"><!-- wp:dsitd/niveau-alerte /-->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:post-title {"level":2,"isLink":true,"className":"dsitd-alerte__titre"} /-->
+
+<!-- wp:post-excerpt {"className":"dsitd-alerte__resume"} /-->
+
+<!-- wp:dsitd/alerte-source /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"arrow","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Précédent"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"Suivant"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"className":"dsitd-vide"} -->
+<p class="dsitd-vide">Aucune alerte publiée pour le moment.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","area":"footer","className":"dsitd-site-pied"} /-->

@@ -422,6 +422,117 @@ h2.is-petit { font-size: 24px; }
 .dsitd-pied__bas p { margin: 0; }
 .dsitd-pied__bas a { text-decoration: underline; }
 
+/* ---------- Rubriques (étape 3) ---------- */
+.dsitd-contenu-page > .dsitd-intro { margin-left: 0 !important; margin-right: auto !important; margin-top: 32px; }
+.dsitd-contenu-page > :first-child { margin-top: 32px; }
+.dsitd-contenu-page .dsitd-section,
+.dsitd-contenu-page > .dsitd-incident { margin-block-start: var(--dsitd-section) !important; }
+.dsitd-contenu-page > .dsitd-intro + .dsitd-incident { margin-block-start: 24px !important; }
+.dsitd-intro { font-size: 17px; line-height: 1.6; color: var(--dsitd-gris-fonce); max-width: 780px; }
+.dsitd-bandeau-page .dsitd-intro { margin-top: 10px; }
+.dsitd-bouton--plein { display: block; text-align: center; }
+.dsitd-etiquette.is-rouge { background: var(--dsitd-rouge-fonce); }
+.dsitd-etiquette.is-rouge-clair { background: var(--dsitd-rouge); }
+.wp-block-post-terms.is-style-etiquette.is-format a { background: var(--dsitd-gris-fonce); }
+
+/* Bandeaux d'appel à l'action */
+.dsitd-bande-verte, .dsitd-bande-orange, .dsitd-incident {
+	gap: 18px 24px; padding: 26px 28px; border-radius: 2px;
+}
+.dsitd-bande-verte { background: var(--dsitd-vert); color: #fff; }
+.dsitd-bande-verte h2 { color: #fff; font-size: 24px; margin: 0 0 4px; }
+.dsitd-bande-verte p { margin: 0; color: #E3F0E1; }
+.dsitd-bande-orange { border: 1px solid var(--dsitd-bordure); border-left: 6px solid var(--dsitd-orange-bouton); }
+.dsitd-bande-orange p { margin: 0; }
+.dsitd-incident { background: var(--dsitd-rouge-fonce); color: #fff; }
+.dsitd-incident h2 { color: #fff; font-size: 24px; margin: 4px 0; }
+.dsitd-incident p { margin: 0; color: #FCE3E3; }
+.dsitd-incident p strong { color: #fff; }
+.dsitd-incident__label { font-size: 12px !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff !important; }
+.wp-block-button.is-style-blanc .wp-block-button__link:hover { background: #F1F1F1; }
+.dsitd-incident .wp-block-button.is-style-blanc .wp-block-button__link { color: var(--dsitd-rouge-fonce); }
+
+/* Plateformes : liste */
+.dsitd-pf-liste .wp-block-post-template { display: flex; flex-direction: column; gap: 24px; margin: 0; }
+.dsitd-pf-carte {
+	display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); gap: 0;
+	border: 1px solid var(--dsitd-bordure); border-top: 4px solid var(--dsitd-vert); background: #fff;
+}
+.dsitd-pf-carte.is-orange { border-top-color: var(--dsitd-orange-bouton); }
+.dsitd-pf-carte.is-gris { border-top-color: var(--dsitd-gris-fonce); }
+.dsitd-pf-carte__corps { padding: 26px 28px; }
+.dsitd-pf-carte__titre { font-size: 26px; font-weight: 800; margin: 12px 0 10px; color: var(--dsitd-texte); }
+.dsitd-pf-carte__titre a { color: var(--dsitd-texte); text-decoration: none; }
+.dsitd-pf-carte__titre a:hover { color: var(--dsitd-vert); }
+.dsitd-pf-carte__resume { color: var(--dsitd-gris); margin: 0 0 12px; }
+.dsitd-pf-carte__public { font-size: 14px; margin: 0; }
+.dsitd-pf-carte__actions {
+	background: var(--dsitd-fond-gris); padding: 26px 24px; display: flex; flex-direction: column; gap: 12px;
+	justify-content: center; font-weight: 600; font-size: 14px;
+}
+.dsitd-pf-carte__actions .dsitd-bouton { text-align: center; }
+
+/* Plateformes : fiche */
+.dsitd-fiche__colonnes { gap: 40px; }
+.dsitd-encart { background: var(--dsitd-fond-gris); padding: 24px; border-top: 4px solid var(--dsitd-vert); position: sticky; top: 24px; }
+.dsitd-encart__titre { font-size: 16px; color: var(--dsitd-texte); margin: 0 0 6px; }
+.dsitd-encart p { margin: 0 0 18px; color: var(--dsitd-gris-fonce); font-size: 14px; }
+.dsitd-encart__liens { list-style: none; margin: 16px 0 0; padding: 0; font-size: 14px; font-weight: 600; line-height: 2.1; }
+.dsitd-fiche .dsitd-bandeau-page .dsitd-etiquette { margin-bottom: 4px; }
+
+/* Cybersécurité */
+.dsitd-etapes { gap: 16px; margin-top: 18px; }
+.dsitd-etape { border: 1px solid var(--dsitd-bordure); border-top: 4px solid var(--dsitd-rouge-fonce); padding: 18px 20px; }
+.dsitd-etape > * { margin: 0; }
+.dsitd-etape__num { font-size: 32px; font-weight: 800; color: var(--dsitd-rouge-fonce); line-height: 1.1; }
+.dsitd-etape h3 { font-size: 16px; margin: 8px 0 6px; }
+.dsitd-etape p:not(.dsitd-etape__num) { font-size: 14px; color: var(--dsitd-gris); line-height: 1.55; }
+.dsitd-encadre-gris { background: var(--dsitd-fond-gris); padding: 16px 20px; font-size: 14px; margin-top: 16px; }
+.dsitd-reflexes { gap: 14px; margin-top: 18px; }
+.dsitd-reflexe { background: var(--dsitd-fond-gris); padding: 18px 20px; }
+.dsitd-reflexe > * { margin: 0; }
+.dsitd-reflexe h3 { font-size: 15px; color: var(--dsitd-vert); margin-bottom: 6px; }
+.dsitd-reflexe p { font-size: 14px; color: var(--dsitd-gris); line-height: 1.5; }
+.dsitd-liste-simple { list-style: none; padding: 0; margin: 0; }
+.dsitd-liste-simple li { padding: 12px 0; border-bottom: 1px solid var(--dsitd-bordure); font-size: 14px; }
+.dsitd-arnaque { background: var(--dsitd-vert); color: #fff; padding: 24px; border-radius: 2px; }
+.dsitd-arnaque > * { margin: 0; }
+.dsitd-arnaque__label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--wp--preset--color--orange-clair); margin-bottom: 8px !important; }
+.dsitd-arnaque__titre { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px !important; }
+.dsitd-arnaque__titre a { color: #fff; }
+.dsitd-arnaque p { color: #E3F0E1; font-size: 14px; }
+
+/* Alertes */
+.dsitd-alertes .wp-block-post-template { margin: 0; }
+.dsitd-alerte { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--dsitd-bordure); }
+.dsitd-alerte > div > * { margin: 0; }
+.dsitd-alerte__titre { font-size: 17px; font-weight: 700; margin: 0 0 4px !important; }
+.dsitd-alerte__titre a { color: var(--dsitd-texte); }
+.dsitd-alerte__resume, .dsitd-alertes .wp-block-post-excerpt { font-size: 14px; color: var(--dsitd-gris); margin: 0 0 4px !important; }
+.dsitd-source { font-size: 12px; color: #6A6969; margin: 0; }
+.dsitd-niveau { flex: 0 0 auto; margin-top: 2px; }
+
+/* Astuces */
+.dsitd-pastilles { display: flex; flex-wrap: wrap; gap: 8px; }
+.dsitd-pastilles a {
+	border: 1px solid #D1D1D1; border-radius: 999px; padding: 6px 14px; font-size: 13px; color: var(--dsitd-texte); text-decoration: none;
+}
+.dsitd-pastilles a:hover { border-color: var(--dsitd-vert); color: var(--dsitd-vert); text-decoration: none; }
+.dsitd-pastilles a[aria-current="page"] { background: var(--dsitd-vert); border-color: var(--dsitd-vert); color: #fff; font-weight: 600; }
+.dsitd-astuces-grille .wp-block-post-template { gap: 16px; }
+.dsitd-carte-astuce { border: 1px solid var(--dsitd-bordure); padding: 18px; height: 100%; box-sizing: border-box; }
+.dsitd-carte-astuce > * { margin: 0 0 8px; }
+.dsitd-carte-astuce__tags { gap: 6px; }
+.dsitd-carte-astuce__titre { font-size: 16px; line-height: 1.35; }
+.dsitd-carte-astuce__titre a { color: var(--dsitd-texte); }
+.dsitd-raccourci { font-size: 13px; font-weight: 700; color: var(--dsitd-vert); margin: 0; }
+.dsitd-bandeau-page .dsitd-raccourci { font-size: 16px; }
+
+@media (max-width: 781px) {
+	.dsitd-pf-carte { grid-template-columns: 1fr; }
+	.dsitd-encart { position: static; }
+}
+
 /* Menu : écrans moyens (portables 1024-1279 px) */
 @media (max-width: 1279px) {
 	.dsitd-menu .wp-block-navigation { font-size: 12px; }
@@ -450,7 +561,7 @@ h2.is-petit { font-size: 24px; }
 	.dsitd-topbar .is-reseaux { display: none; }
 	.dsitd-entete { padding-block: 12px; }
 	.dsitd-identite { gap: 10px; }
-	.dsitd-armoiries img { width: 44px !important; height: 44px !important; }
+	.dsitd-armoiries img { width: auto !important; height: 44px !important; }
 	.dsitd-intitule { font-size: 11px; }
 	.dsitd-intitule a::after { width: 80px; }
 	.dsitd-logo img { height: 48px !important; }

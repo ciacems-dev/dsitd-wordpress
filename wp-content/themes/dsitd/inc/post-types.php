@@ -95,6 +95,23 @@ add_action(
 			)
 		);
 
+		register_taxonomy(
+			'dsitd_sujet',
+			array( 'dsitd_astuce' ),
+			array(
+				'labels'            => array(
+					'name'          => 'Sujets',
+					'singular_name' => 'Sujet',
+					'add_new_item'  => 'Ajouter un sujet',
+					'menu_name'     => 'Sujets',
+				),
+				'hierarchical'      => true,
+				'show_in_rest'      => true,
+				'show_admin_column' => true,
+				'rewrite'           => array( 'slug' => 'astuces/sujet', 'with_front' => false ),
+			)
+		);
+
 		// Métadonnées exposées à l'éditeur et à l'API REST.
 		$meta = array(
 			'dsitd_plateforme' => array(
@@ -104,10 +121,13 @@ add_action(
 				'dsitd_url_tutoriel' => array( 'string', 'Lien vers le tutoriel' ),
 			),
 			'dsitd_astuce'     => array(
-				'dsitd_duree' => array( 'integer', 'Durée de lecture ou de visionnage, en minutes' ),
+				'dsitd_duree'     => array( 'integer', 'Durée de lecture ou de visionnage, en minutes' ),
+				'dsitd_raccourci' => array( 'string', 'Raccourci ou chemin mis en avant (ex. « Windows + L »)' ),
 			),
 			'dsitd_alerte'     => array(
 				'dsitd_flash_jours' => array( 'integer', 'Nombre de jours d\'affichage dans le bandeau « Flash DSITD » (0 = pas de bandeau)' ),
+				'dsitd_niveau'      => array( 'string', 'Niveau : Élevé, Moyen, Info ou Arnaque du mois' ),
+				'dsitd_source'      => array( 'string', 'Source de l\'alerte (ex. « CI-CERT / ANSSI-CI »)' ),
 			),
 		);
 		foreach ( $meta as $post_type => $keys ) {

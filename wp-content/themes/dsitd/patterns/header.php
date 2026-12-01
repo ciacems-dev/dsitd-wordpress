@@ -29,7 +29,7 @@ $img = esc_url( get_theme_file_uri( 'assets/images/' ) );
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-reseaux"} -->
-<p class="is-reseaux">Facebook · X · YouTube</p>
+<p class="is-reseaux"><a href="https://www.facebook.com/share/1CdvWHiMAk/" rel="noopener" target="_blank">Facebook<span class="screen-reader-text"> (nouvel onglet)</span></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
@@ -38,8 +38,8 @@ $img = esc_url( get_theme_file_uri( 'assets/images/' ) );
 <!-- wp:group {"tagName":"div","className":"dsitd-entete","layout":{"type":"constrained"}} -->
 <div class="wp-block-group dsitd-entete"><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide"><!-- wp:group {"className":"dsitd-identite","layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group dsitd-identite"><!-- wp:image {"width":"60px","height":"60px","scale":"contain","sizeSlug":"full","linkDestination":"custom","className":"dsitd-armoiries"} -->
-<figure class="wp-block-image size-full is-resized dsitd-armoiries"><a href="/"><img src="<?php echo $img; ?>armoiries-emplacement.svg" alt="Armoiries de la République de Côte d'Ivoire" style="object-fit:contain;width:60px;height:60px"/></a></figure>
+<div class="wp-block-group dsitd-identite"><!-- wp:image {"width":"auto","height":"60px","sizeSlug":"full","linkDestination":"custom","className":"dsitd-armoiries"} -->
+<figure class="wp-block-image size-full is-resized dsitd-armoiries"><a href="/"><img src="<?php echo $img; ?>armoiries-ci.webp" alt="Armoiries de la République de Côte d'Ivoire" style="width:auto;height:60px"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"dsitd-intitule"} -->

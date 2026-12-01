@@ -166,6 +166,8 @@ fr_FR) puis `docker cp`. Comparer avec les maquettes par captures Playwright (13
       l'API pour les pages réservées). Akismet et Hello Dolly supprimés.
       `structure.py` : pages Transformation digitale (SDSITD, démarches), Agenda (bloc agenda + lien
       /events/), Espace agents (connexion + cartes) et 3 sous-pages réservées aux agents.
+      Adresse de connexion : **https://mds-dsi.org/acces-dsitd/** (wp-login.php et /login/ → 404).
+      Pages réservées verrouillées (Members) ; message FR via filtre `members_post_error_message` (v0.3.5).
       **Restant côté utilisateur (UI)** : 2FA Wordfence (son compte + rôles obligatoires), stockage
       distant + planning UpdraftPlus, assistant Yoast (facultatif), slug TEC « evenements » (facultatif).
 - [ ] Facebook SIGS : publications **illisibles sans connexion** (vérifié le 01/12/2026) → attendre

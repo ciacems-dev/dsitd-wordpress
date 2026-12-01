@@ -54,6 +54,11 @@ def intro(texte):
     return para(texte, "dsitd-intro")
 
 
+def composition(slug):
+    """Insère une composition du thème (rendue dynamiquement tant que la page n'est pas modifiée)."""
+    return f'<!-- wp:pattern {{"slug":"dsitd/{slug}"}} /-->\n'
+
+
 A_COMPLETER = para("<em>[Contenu à compléter.]</em>")
 
 MOT_DU_DIRECTEUR = (
@@ -97,14 +102,14 @@ PAGES = [
      + titre("Demande d'assistance", ancre="assistance") + A_COMPLETER, 20),
     ("cybersecurite", "Cybersécurité", None,
      intro("L'espace du Responsable de la Sécurité des Systèmes d'Information (RSSI) : alertes, bons réflexes et conduite à tenir en cas d'incident. La sécurité du ministère commence à chaque poste de travail.")
-     + A_COMPLETER, 30),
+     + composition("page-cybersecurite"), 30),
     ("signaler-un-incident", "Signaler un incident", "cybersecurite",
-     intro("Que faire en cas d'incident de sécurité : les premiers gestes et les contacts à prévenir.") + A_COMPLETER, 31),
+     intro("Que faire en cas d'incident de sécurité : les premiers gestes et les contacts à prévenir.") + composition("page-signaler-incident"), 31),
     ("transformation-digitale", "Transformation digitale", None,
      intro("Où en est le passage au numérique du Ministère des Sports : le schéma directeur 2026-2030, les démarches déjà dématérialisées et les chantiers en cours.")
      + A_COMPLETER, 40),
     ("bibliotheque", "Bibliothèque", None,
-     intro("Textes de référence, chartes, manuels et modèles de documents à télécharger.") + A_COMPLETER, 50),
+     intro("Textes de référence, chartes, manuels et modèles de documents à télécharger.") + composition("page-bibliotheque"), 50),
     ("actualites", "Actualités", None, "", 60),
     ("agenda", "Agenda et formations", "actualites",
      intro("Les prochaines sessions de formation et les rendez-vous de la DSITD.") + A_COMPLETER, 61),
@@ -136,7 +141,10 @@ PLATEFORMES = [
         "slug": "sigs", "title": "SIGS", "menu_order": 1,
         "excerpt": "Système d’information et de gestion du sport : adhérents, licences, compétitions, pour fédérations, ligues et clubs.",
         "content": para("Plateforme de gestion du mouvement sportif : adhérents, licences sportives, clubs, compétitions et rapports d'activités. Les fédérations y délivrent les licences et y déposent leurs rapports d'activités, désormais dématérialisés.")
-                   + para("<strong>Prochains modules :</strong> infrastructures sportives, athlètes et acteurs, compétitions."),
+                   + para("<strong>Prochains modules :</strong> infrastructures sportives, athlètes et acteurs, compétitions.")
+                   + titre("Manuels de formation")
+                   + para("Trois manuels sont disponibles dans la <a href=\"/bibliotheque/\">bibliothèque</a> : directions régionales et départementales, fédérations, clubs.")
+                   + para("Assistance SIGS : <a href=\"mailto:contact@sigs.ci\">contact@sigs.ci</a>"),
         "meta": {"dsitd_statut": "En production", "dsitd_public": "Directions régionales et départementales, fédérations sportives, clubs.",
                  "dsitd_url_acces": "https://ms-sigs.org"},
     },
@@ -261,7 +269,10 @@ def main():
 
     print("\nPlateformes")
     for p in PLATEFORMES:
-        if trouver(wp, "dsitd_plateforme", p["slug"]):
+        existante = trouver(wp, "dsitd_plateforme", p["slug"])
+        if existante and a.mettre_a_jour:
+            wp.ecrire("POST", f"dsitd_plateforme/{existante['id']}", p, f"{p['title']} (mise à jour)")
+        elif existante:
             print(f"  = {p['title']}")
         else:
             wp.ecrire("POST", "dsitd_plateforme", {**p, "status": "publish"}, p["title"])

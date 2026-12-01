@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dsitd/alertes-liste",
+	"title": "Alertes de sécurité",
+	"category": "theme",
+	"icon": "admin-site-alt3",
+	"description": "Dernières alertes cyber (hors « Arnaque du mois »).",
+	"textdomain": "dsitd",
+	"attributes": {
+		"nombre": {
+			"type": "integer",
+			"default": 3
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "dsitd-blocks-editor",
+	"render": "file:./render.php"
+}

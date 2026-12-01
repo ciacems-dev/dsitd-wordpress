@@ -1,0 +1,59 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","area":"header","className":"dsitd-site-entete"} /-->
+
+<!-- wp:group {"tagName":"main","className":"dsitd-main dsitd-archive dsitd-archive-astuces","layout":{"type":"constrained"}} -->
+<main class="wp-block-group dsitd-main dsitd-archive dsitd-archive-astuces"><!-- wp:group {"align":"full","className":"dsitd-bandeau-page","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull dsitd-bandeau-page"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:dsitd/fil-ariane /-->
+
+<!-- wp:query-title {"type":"archive","showPrefix":false} /-->
+
+<!-- wp:term-description {"className":"dsitd-intro"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"dsitd-section","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide dsitd-section"><!-- wp:group {"className":"dsitd-section__entete","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+<div class="wp-block-group dsitd-section__entete"><!-- wp:heading -->
+<h2 class="wp-block-heading">Astuces et tutoriels</h2>
+<!-- /wp:heading -->
+
+<!-- wp:dsitd/filtres-taxo {"taxonomie":"dsitd_sujet"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":22,"query":{"perPage":24,"pages":0,"offset":0,"postType":"dsitd_astuce","order":"desc","orderBy":"date","inherit":true},"className":"dsitd-astuces-grille"} -->
+<div class="wp-block-query dsitd-astuces-grille"><!-- wp:post-template {"layout":{"type":"grid","columnCount":4}} -->
+<!-- wp:group {"className":"dsitd-carte-astuce","layout":{"type":"default"}} -->
+<div class="wp-block-group dsitd-carte-astuce"><!-- wp:group {"className":"dsitd-carte-astuce__tags","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group dsitd-carte-astuce__tags"><!-- wp:post-terms {"term":"dsitd_sujet","className":"is-style-etiquette"} /-->
+
+<!-- wp:post-terms {"term":"dsitd_format","className":"is-style-etiquette is-format"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:post-title {"level":3,"isLink":true,"className":"dsitd-carte-astuce__titre"} /-->
+
+<!-- wp:dsitd/raccourci /-->
+
+<!-- wp:post-excerpt {"excerptLength":28} /-->
+
+<!-- wp:dsitd/duree /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"arrow","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Précédent"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"Suivant"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"className":"dsitd-vide"} -->
+<p class="dsitd-vide">Les astuces et tutoriels arrivent bientôt : une nouvelle astuce chaque lundi.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"dsitd/bande-proposer"} /--></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","area":"footer","className":"dsitd-site-pied"} /-->

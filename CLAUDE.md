@@ -141,4 +141,16 @@ fr_FR) puis `docker cp`. Comparer avec les maquettes par captures Playwright (13
       Valeurs par défaut : +225 07 79 32 85 48 (provisoire), dsi.sportci@gmail.com, page Facebook
       **SIGS** (pas de page DSITD). Photo du Directeur : média `photo-directeur-dsitd` (id 47),
       insérée par `structure.py` (jeton `{{PHOTO_DIRECTEUR}}`).
-- [ ] Contenus : comptes X / YouTube (aucun), 20 contenus de lancement.
+- [x] **Fluent** (choisi à la place de GLPI) : Fluent Forms 6.2 + Fluent Support 2.5 installés.
+      `scripts/formulaires.py` (rejouable) : formulaires « Contact DSITD » (#4) et « Demande de compte »
+      (#5) en français avec consentement ARTCI ; démos supprimées ; Fluent Support : boîte « Assistance
+      DSITD » (web), portail sur `/services/assistance/` (page créée par structure.py, shortcode
+      `[fluent_support_portal]`), 9 catégories de tickets, message de connexion FR, PJ images+docs 5 Mo.
+      `structure.py` : page Services complète (catalogue, assistance, FAQ en blocs Détails, demande de
+      compte), jetons `{{FORM:Titre}}` → shortcode Fluent Forms. Thème v0.3.1 : styles formulaires/portail.
+      **SMTP non configuré** (décision utilisateur) : aucun e-mail ne part (notifications Fluent, WP).
+      Inscription libre au portail désactivée (`users_can_register`, non modifiable par l'API) :
+      comptes créés par l'admin ou à activer dans Réglages → Général.
+- [ ] Contenus : 2 actualités en **brouillon** (#56 réunion trimestrielle, épinglée, photo #55 ;
+      #57 atelier UXP) à compléter/publier par la Communication ; comptes X / YouTube (aucun) ;
+      20 contenus de lancement.

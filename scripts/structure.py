@@ -19,6 +19,7 @@ import argparse
 import base64
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -60,6 +61,61 @@ def composition(slug):
 
 
 A_COMPLETER = para("<em>[Contenu à compléter.]</em>")
+
+
+def formulaire(titre_form):
+    """Jeton remplacé par le shortcode du formulaire Fluent Forms portant ce titre."""
+    return "{{FORM:" + titre_form + "}}"
+
+
+def bouton(texte, url):
+    return ('<!-- wp:buttons -->\n<div class="wp-block-buttons"><!-- wp:button -->\n'
+            f'<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{url}">{texte}</a></div>\n'
+            '<!-- /wp:button --></div>\n<!-- /wp:buttons -->\n\n')
+
+
+def carte_service(nom, desc, exemples, interlocuteur):
+    return ('<!-- wp:group {"className":"dsitd-service","layout":{"type":"flex","orientation":"vertical"}} -->\n'
+            '<div class="wp-block-group dsitd-service">' + titre(nom, 3)
+            + para(desc) + para(f"<strong>Exemples :</strong> {exemples}")
+            + para(f"<em>Interlocuteur : {interlocuteur}</em>") + '</div>\n<!-- /wp:group -->\n\n')
+
+
+def question(q, r):
+    return (f'<!-- wp:details {{"className":"dsitd-faq"}} -->\n<details class="wp-block-details dsitd-faq"><summary>{q}</summary>'
+            + para(r) + '</details>\n<!-- /wp:details -->\n\n')
+
+
+SERVICES = (
+    intro("Ce que la DSITD fait pour votre structure, et comment nous joindre quand un outil numérique ne fonctionne pas.")
+    + para('<a href="#catalogue">Catalogue de services</a> · <a href="#assistance">Demande d’assistance</a> · '
+           '<a href="#faq">Questions fréquentes</a> · <a href="#compte">Demande de compte</a>', "dsitd-sommaire")
+    + titre("Catalogue de services", ancre="catalogue")
+    + '<!-- wp:group {"className":"dsitd-services","layout":{"type":"grid","minimumColumnWidth":"300px"}} -->\n<div class="wp-block-group dsitd-services">'
+    + carte_service("Schéma directeur et gouvernance du SI", "Cadrage de vos projets numériques pour qu’ils s’inscrivent dans le schéma directeur 2026-2030 et restent cohérents avec l’existant.", "avis sur un projet, expression de besoins, choix de solution", "Service de la Gouvernance et du Schéma Directeur du SI")
+    + carte_service("Solutions numériques métiers", "Conception, développement et déploiement d’applications adaptées à vos missions, ou accompagnement d’un prestataire.", "application de gestion, formulaire en ligne, plateforme sectorielle", "Service des Projets et des Solutions Numériques Métiers")
+    + carte_service("Dématérialisation et pilotage", "Passage au numérique de vos procédures papier et mise en place de tableaux de bord pour suivre votre activité.", "circuit de validation en ligne, tableau de bord d’indicateurs", "Service de la Transformation Digitale")
+    + carte_service("Infrastructures et hébergement", "Réseau, connexion Internet, messagerie, hébergement de vos applications et de vos données sur les serveurs du ministère.", "création de boîte e-mail, hébergement d’un site, accès réseau", "Service des Infrastructures et des Plateformes Numériques")
+    + carte_service("Sécurité et protection des données", "Sensibilisation des agents, gestion des incidents et accompagnement à la conformité sur les données personnelles.", "session de sensibilisation, analyse d’un courriel suspect", "RSSI et Service de la Sécurité des SI")
+    + carte_service("Support et formation", "Assistance au quotidien sur les postes, imprimantes et logiciels, et formations aux outils numériques du ministère.", "panne de poste, installation de logiciel, formation SIGS", "Service du Support Utilisateurs")
+    + '</div>\n<!-- /wp:group -->\n\n'
+    + titre("Demande d’assistance", ancre="assistance")
+    + para("Décrivez votre problème dans l’espace d’assistance : un ticket est créé et vous pouvez suivre son traitement. "
+           "Joignez une capture d’écran si possible (Windows + Maj + S).")
+    + bouton("Ouvrir une demande d’assistance", "/services/assistance/")
+    + para("<strong>Incident de sécurité ?</strong> Courriel suspect, virus, fuite de données : utilisez la "
+           "<a href=\"/cybersecurite/signaler-un-incident/\">procédure de signalement</a>.", "dsitd-encadre-gris")
+    + titre("Questions fréquentes", ancre="faq")
+    + question("J’ai oublié le mot de passe de ma messagerie professionnelle.", "Faites une demande d’assistance (catégorie « Messagerie ») ou appelez le support. Pour votre sécurité, le mot de passe n’est jamais communiqué par téléphone : un mot de passe temporaire vous est remis, à changer à la première connexion.")
+    + question("Comment obtenir un compte sur le SIGS ?", "Les comptes des DR/DD et des fédérations sont créés par la DSITD sur demande du responsable de la structure. Les comptes des clubs sont créés par leur fédération. Utilisez le <a href=\"#compte\">formulaire de demande de compte</a>.")
+    + question("Mon ordinateur est très lent. Que faire avant d’appeler ?", "Redémarrez le poste (et non une simple mise en veille), fermez les onglets et logiciels inutiles, et vérifiez qu’il reste de l’espace sur le disque. Si le problème persiste, ouvrez un ticket en précisant depuis quand.")
+    + question("J’ai reçu un courriel suspect. Dois-je le supprimer ?", "Ne cliquez sur aucun lien et n’ouvrez pas les pièces jointes. Transférez-le au RSSI via la procédure de signalement, puis supprimez-le. Si vous avez déjà cliqué, signalez-le immédiatement.")
+    + question("Puis-je installer un logiciel moi-même ?", "Non. Les installations passent par le support, qui vérifie la licence et la sécurité du logiciel. Faites une demande d’assistance en indiquant le logiciel et son usage.")
+    + question("Comment faire héberger le site ou l’application de ma structure ?", "Contactez le Service des Infrastructures via une demande d’assistance : la DSITD étudie le besoin et propose un hébergement sur les serveurs du ministère.")
+    + titre("Demande de compte", ancre="compte")
+    + para("Messagerie, SIGS, plateforme JTS, EMCS-CI : la demande doit être validée par le responsable de votre structure.")
+    + formulaire("Demande de compte")
+)
 
 MOT_DU_DIRECTEUR = (
     titre("Mot du Directeur", ancre="mot-du-directeur")
@@ -113,9 +169,11 @@ PAGES = [
      + MOT_DU_DIRECTEUR + MISSIONS + ORGANIGRAMME, 10),
     ("annuaire", "Annuaire des services", "la-dsitd",
      intro("Responsables et coordonnées des unités de la DSITD.") + A_COMPLETER, 11),
-    ("services", "Services & assistance", None,
-     intro("Ce que la DSITD fait pour votre structure, et comment nous joindre quand un outil numérique ne fonctionne pas.")
-     + titre("Demande d'assistance", ancre="assistance") + A_COMPLETER, 20),
+    ("services", "Services & assistance", None, SERVICES, 20),
+    ("assistance", "Espace d’assistance", "services",
+     intro("Ouvrez une demande, suivez son traitement et échangez avec le support de la DSITD. "
+           "Connectez-vous ou créez votre compte avec votre adresse e-mail professionnelle.")
+     + "<!-- wp:shortcode -->\n[fluent_support_portal]\n<!-- /wp:shortcode -->\n\n", 21),
     ("cybersecurite", "Cybersécurité", None,
      intro("L'espace du Responsable de la Sécurité des Systèmes d'Information (RSSI) : alertes, bons réflexes et conduite à tenir en cas d'incident. La sécurité du ministère commence à chaque poste de travail.")
      + composition("page-cybersecurite"), 30),
@@ -132,7 +190,7 @@ PAGES = [
     ("contact", "Contact", None,
      intro("Une question, une proposition de partenariat, une demande de formation ? Pour une panne ou un problème technique, utilisez plutôt la <a href=\"/services/#assistance\">demande d'assistance</a> : elle est traitée plus vite.")
      + titre("Nos coordonnées") + "<!-- wp:dsitd/coordonnees /-->\n\n"
-     + titre("Écrire à la DSITD") + para("<em>[Formulaire de contact à venir.]</em>"), 70),
+     + titre("Écrire à la DSITD") + formulaire("Contact DSITD"), 70),
     ("espace-agents", "Espace agents", None,
      intro("Contenus réservés aux agents du Ministère des Sports : procédures internes, modèles de documents, suivi de vos demandes.")
      + A_COMPLETER, 80),
@@ -210,7 +268,8 @@ class WP:
             self.entetes["Authorization"] = "Basic " + base64.b64encode(f"{user}:{pw}".encode()).decode()
 
     def req(self, methode, chemin, donnees=None, params=None):
-        url = self.base + chemin + ("?" + urllib.parse.urlencode(params) if params else "")
+        racine = self.base[: -len("wp/v2/")] if chemin.startswith("/") else self.base
+        url = racine + chemin.lstrip("/") + ("?" + urllib.parse.urlencode(params) if params else "")
         corps = json.dumps(donnees).encode() if donnees is not None else None
         r = urllib.request.Request(url, data=corps, method=methode, headers=self.entetes)
         try:
@@ -268,6 +327,18 @@ def main():
         else:
             wp.ecrire("POST", "dsitd_format", {"name": nom, "slug": slug}, nom)
 
+    formulaires = {}
+    try:
+        res = wp.req("GET", "/fluentform/v1/forms", params={"per_page": 100})
+        formulaires = {f["title"].split(" (#")[0]: int(f["id"]) for f in res.get("data", [])}
+    except SystemExit:
+        print("  ! Fluent Forms indisponible : formulaires non insérés")
+
+    def inserer_formulaires(texte_page):
+        for nom, fid in formulaires.items():
+            texte_page = texte_page.replace("{{FORM:" + nom + "}}", f'<!-- wp:shortcode -->\n[fluentform id="{fid}"]\n<!-- /wp:shortcode -->\n\n')
+        return re.sub(r"\{\{FORM:[^}]+\}\}", para("<em>[Formulaire à venir.]</em>"), texte_page)
+
     media = wp.get("media", slug=PHOTO_DIRECTEUR_SLUG)
     photo = bloc_photo(media[0] if media else None)
 
@@ -275,7 +346,7 @@ def main():
     ids = {}
     for slug, titre_page, parent, contenu, ordre in PAGES:
         parent_id = ids.get(parent, 0) if parent else 0
-        contenu = contenu.replace("{{PHOTO_DIRECTEUR}}", photo)
+        contenu = inserer_formulaires(contenu.replace("{{PHOTO_DIRECTEUR}}", photo))
         existante = trouver(wp, "pages", slug, parent_id if parent else None)
         donnees = {"title": titre_page, "slug": slug, "status": "publish", "parent": parent_id, "menu_order": ordre}
         if existante:

@@ -543,6 +543,34 @@ h2.is-petit { font-size: 24px; }
 .dsitd-photo-directeur figcaption { font-size: 14px; color: var(--dsitd-gris-fonce); margin-top: 8px; }
 .dsitd-mot-directeur .wp-block-quote { margin-top: 0; }
 
+/* Formulaires (Fluent Forms) et espace d'assistance (Fluent Support) */
+.fluentform .ff-el-input--label label { font-weight: 600; color: var(--dsitd-texte); }
+.fluentform .ff-el-form-control { border: 1px solid #C8C8C8; border-radius: 4px; padding: 10px 12px; font-family: inherit; font-size: 15px; background: #fff; }
+.fluentform .ff-el-form-control:focus { border-color: var(--dsitd-vert); box-shadow: 0 0 0 2px rgba(15, 119, 5, .15); outline: none; }
+.fluentform select.ff-el-form-control { background-color: #fff; }
+.fluentform .ff-btn-submit, .fluentform .ff_btn_style {
+	background: var(--dsitd-vert) !important; color: #fff !important; border: 0; border-radius: 4px;
+	padding: 11px 22px; font-weight: 600; font-family: inherit; font-size: 15px; cursor: pointer;
+}
+.fluentform .ff-btn-submit:hover { background: var(--dsitd-vert-fonce) !important; }
+.fluentform .ff-message-success { border: 1px solid var(--dsitd-vert); border-left-width: 6px; background: #F1F8F0; padding: 16px 20px; box-shadow: none; }
+.dsitd-contenu-page .fluentform { max-width: 760px; }
+.fst_login_wrapper input[type=text], .fst_login_wrapper input[type=password], .fst_login_wrapper input[type=email],
+.fs_auth_wrap input[type=text], .fs_auth_wrap input[type=password], .fs_auth_wrap input[type=email] {
+	border: 1px solid #C8C8C8; border-radius: 4px; padding: 10px 12px; width: 100%; max-width: 420px; font-family: inherit;
+}
+.fst_login_wrapper .button-primary, .fst_login_wrapper input[type=submit], .fst_reset_pass .button,
+.fs_auth_wrap button, .fs_auth_wrap input[type=submit], .fst_btn, .fs_btn_primary,
+#fluent_support_client_app .el-button--primary {
+	background: var(--dsitd-vert) !important; border-color: var(--dsitd-vert) !important; color: #fff !important; border-radius: 4px !important; font-family: inherit;
+}
+.dsitd-sommaire { font-size: 14px; font-weight: 600; }
+.dsitd-faq { border: 1px solid var(--dsitd-bordure); padding: 14px 18px; margin: 0 0 10px !important; }
+.dsitd-faq summary { font-weight: 600; cursor: pointer; }
+.dsitd-faq[open] summary { color: var(--dsitd-vert); margin-bottom: 8px; }
+.dsitd-faq p { color: var(--dsitd-gris-fonce); font-size: 15px; margin: 0; }
+.dsitd-service p { margin: 0; }
+
 /* Menu : écrans moyens (portables 1024-1279 px) */
 @media (max-width: 1279px) {
 	.dsitd-menu .wp-block-navigation { font-size: 12px; }

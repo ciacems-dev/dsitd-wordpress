@@ -589,6 +589,9 @@ h2.is-petit { font-size: 24px; }
 }
 .dsitd-connexion input[type=submit]:hover { background: var(--dsitd-vert-fonce); }
 
+.dsitd-acces-reserve { max-width: 640px; background: var(--dsitd-fond-gris); border-left: 6px solid var(--dsitd-vert); padding: 20px 24px; margin-top: 32px; }
+.dsitd-acces-reserve p { margin: 0 0 10px; }
+
 /* Menu : écrans moyens (portables 1024-1279 px) */
 @media (max-width: 1279px) {
 	.dsitd-menu .wp-block-navigation { font-size: 12px; }

@@ -56,3 +56,16 @@ add_action(
 		);
 	}
 );
+
+// Members : message affiché aux visiteurs non autorisés sur une page réservée.
+add_filter(
+	'members_post_error_message',
+	function () {
+		$connexion = esc_url( wp_login_url( get_permalink() ) );
+		return '<div class="members-access-error dsitd-acces-reserve">'
+			. '<p><strong>Contenu réservé aux agents du Ministère des Sports.</strong></p>'
+			. '<p>Connectez-vous avec votre compte pour y accéder, ou <a href="/services/#compte">demandez un accès</a>.</p>'
+			. '<p><a class="dsitd-bouton" href="' . $connexion . '">Se connecter</a></p>'
+			. '</div>';
+	}
+);

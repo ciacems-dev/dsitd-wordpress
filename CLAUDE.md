@@ -71,6 +71,15 @@ Documents de référence fournis par l'utilisateur (non versionnés, à redemand
 - Historique de dépannage : `rest_not_logged_in` venait d'un mot de passe d'application absent sur
   `CC_sys` (résolu). L'en-tête Authorization passe bien jusqu'à PHP.
 
+### Reprise depuis un autre compte Claude
+Les *network secrets* (API WordPress `mds-dsi.org`, API Dokploy `panel.mds-dsi.org`) sont liés à
+l'environnement cloud du compte d'origine : **ils n'existent pas sur un nouveau compte**. Demander à
+l'utilisateur de les recréer dans son environnement (outil `request_credential` ou réglages de
+l'environnement) : nouveau mot de passe d'application pour `CC_sys` (type Basic, hôte `mds-dsi.org`),
+nouvelle clé API Dokploy (en-tête `x-api-key`, hôte `panel.mds-dsi.org`), et révoquer les anciens.
+Le compte GitHub doit avoir accès aux dépôts `ciacems-dev/dsitd-wordpress` et `ciacems-dev/revue-presse-ocpv`.
+Autre projet sur le même VPS : revue de presse OCPV (voir le `CLAUDE.md` de `ciacems-dev/revue-presse-ocpv`).
+
 ## Le thème `wp-content/themes/dsitd`
 
 Thème en blocs (FSE), **sans étape de compilation**.
